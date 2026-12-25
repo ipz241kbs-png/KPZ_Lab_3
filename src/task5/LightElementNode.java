@@ -34,6 +34,9 @@ public class LightElementNode extends LightNode {
         for (LightNode child : children) sb.append(child.outerHTML());
         return sb.toString();
     }
+    public String getTag() { return tag; }
+
+    public List<LightNode> getChildren() { return List.copyOf(children); }
 
     @Override
     protected String renderHTML() {
