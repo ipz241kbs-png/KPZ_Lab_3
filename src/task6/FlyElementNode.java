@@ -15,7 +15,7 @@ public class FlyElementNode extends LightNode {
     public String innerHTML() { return child.outerHTML(); }
 
     @Override
-    public String outerHTML() {
+    protected String renderHTML() {
         return "<" + type.tag() + " class=\"" + String.join(" ", type.cssClasses()) + "\">"
                 + innerHTML() + "</" + type.tag() + ">\n";
     }
