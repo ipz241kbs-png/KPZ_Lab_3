@@ -11,6 +11,7 @@ public abstract class LightNode {
         onRendered(html);
         return html;
     }
+    public void accept(NodeVisitor visitor) {}
 
     protected abstract String renderHTML();
     public abstract String innerHTML();

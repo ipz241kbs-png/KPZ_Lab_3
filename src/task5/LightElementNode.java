@@ -71,4 +71,9 @@ public class LightElementNode extends LightNode {
     public void toggleVisibility() {
         state = state.toggle();
     }
+    @Override
+    public void accept(NodeVisitor visitor) {
+        visitor.visitElement(this);
+        for (LightNode child : children) child.accept(visitor);
+    }
 }

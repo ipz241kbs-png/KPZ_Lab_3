@@ -13,4 +13,8 @@ public class LightTextNode extends LightNode {
 
     @Override
     public String innerHTML() { return text; }
+    @Override
+    public void accept(NodeVisitor visitor) {
+        visitor.visitText(this);
+    }
 }
