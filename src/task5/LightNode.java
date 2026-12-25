@@ -1,6 +1,25 @@
 package task5;
 
 public abstract class LightNode {
-    public abstract String outerHTML();
+    protected LightNode() {
+        onCreated();
+    }
+
+    // шаблонний метод
+    public final String outerHTML() {
+        String html = renderHTML();
+        onRendered(html);
+        return html;
+    }
+
+    protected abstract String renderHTML();
     public abstract String innerHTML();
+
+    // хуки
+    protected void onCreated() {}
+    protected void onInserted(LightNode child) {}
+    protected void onRemoved(LightNode child) {}
+    protected void onClassListApplied() {}
+    protected void onTextRendered() {}
+    protected void onRendered(String html) {}
 }

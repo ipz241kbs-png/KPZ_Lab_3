@@ -36,7 +36,8 @@ public class LightElementNode extends LightNode {
     }
 
     @Override
-    public String outerHTML() {
+    protected String renderHTML() {
+        if (!cssClasses.isEmpty()) onClassListApplied();
         String attr = cssClasses.isEmpty()
                 ? "" : " class=\"" + String.join(" ", cssClasses) + "\"";
         String end = display == DisplayType.BLOCK ? "\n" : "";
@@ -51,5 +52,8 @@ public class LightElementNode extends LightNode {
 
         return "<" + tag + attr + ">" + (blockInside ? "\n" : "")
                 + innerHTML() + "</" + tag + ">" + end;
+    }
+    public void remove(LightNode child) {
+        if (children.remove(child)) onRemoved(child);
     }
 }

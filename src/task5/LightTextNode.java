@@ -6,7 +6,10 @@ public class LightTextNode extends LightNode {
     public LightTextNode(String text) { this.text = text; }
 
     @Override
-    public String outerHTML() { return text; }
+    protected String renderHTML() {
+        onTextRendered();
+        return text;
+    }
 
     @Override
     public String innerHTML() { return text; }
