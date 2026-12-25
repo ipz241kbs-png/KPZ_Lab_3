@@ -41,8 +41,7 @@ public class LightElementNode extends LightNode {
         children.add(index, child);
         onInserted(child);
     }
-    @Override
-    protected String renderHTML() {
+    String renderVisible() {
         if (!cssClasses.isEmpty()) onClassListApplied();
         String attr = cssClasses.isEmpty()
                 ? "" : " class=\"" + String.join(" ", cssClasses) + "\"";
@@ -61,5 +60,15 @@ public class LightElementNode extends LightNode {
     }
     public void remove(LightNode child) {
         if (children.remove(child)) onRemoved(child);
+    }
+    private ElementState state = new VisibleState();
+
+    @Override
+    protected String renderHTML() {
+        return state.render(this);
+    }
+
+    public void toggleVisibility() {
+        state = state.toggle();
     }
 }
