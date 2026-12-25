@@ -37,7 +37,10 @@ public class LightElementNode extends LightNode {
     public String getTag() { return tag; }
 
     public List<LightNode> getChildren() { return List.copyOf(children); }
-
+    public void insert(int index, LightNode child) {
+        children.add(index, child);
+        onInserted(child);
+    }
     @Override
     protected String renderHTML() {
         if (!cssClasses.isEmpty()) onClassListApplied();
